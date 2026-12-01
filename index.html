@@ -1,54 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>OneVault — Sign In</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon-vault — Sign In</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="auth-card">
-    <div class="brand">One<span>Vault</span></div>
-    <div class="tagline">All your money in one place. Save easily. Spend smarter.</div>
+  <div class="landing-shell">
+    <!-- LEFT / HERO SHOWCASE PANEL -->
+    <section class="hero-panel" aria-label="HorizonVault overview">
+      <div class="hero-top">
+        <span class="hero-badge">HORIZONVAULT</span>
+        <span class="hero-status">SMART WALLET &amp; SPENDING</span>
+      </div>
 
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('login')">Log In</button>
-      <button class="tab" onclick="switchTab('signup')">Sign Up</button>
-    </div>
+      <div class="hero-visual">
+        <img
+          src="horizon image1.webp"
+          alt="HorizonVault 3D character mascot with headphones"
+          class="character-img"
+        />
+      </div>
 
-    <!-- LOGIN FORM -->
-    <form id="login-form" action="/login" method="POST">
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" name="email" placeholder="you@example.com" required>
+      <div class="hero-copy">
+        <h1>Save easily.<br />Spend smarter.</h1>
+        <p>
+          Keep track of balances, set monthly targets, and stay in control of
+          every transaction in a clean monochrome workspace.
+        </p>
       </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" placeholder="••••••••" required>
-      </div>
-      <button type="submit" class="btn-primary">Log In to Vault</button>
-    </form>
+    </section>
 
-    <!-- SIGN UP FORM -->
-    <form id="signup-form" class="hidden" action="/signup" method="POST">
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" name="name" placeholder="e.g., Chinedu Okafor" required>
+    <!-- RIGHT / AUTH CARD -->
+    <main class="auth-panel">
+      <div class="auth-card">
+        <div class="brand">Horizon<span>Vault</span></div>
+        <div class="tagline">All your money in one place. Save easily. Spend smarter.</div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="login" onclick="switchTab('login', this)">
+            Log In
+          </button>
+          <button type="button" class="tab" data-tab="signup" onclick="switchTab('signup', this)">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" action="/login" method="POST">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" name="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-primary">Log In to Horizon</button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signup-form" class="hidden" action="/signup" method="POST">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input id="signup-name" type="text" name="name" placeholder="e.g., Chinedu Okafor" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input id="signup-email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input id="signup-password" type="password" name="password" placeholder="Create a strong password" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-target">Default Monthly Spending Target ($)</label>
+            <input id="signup-target" type="number" name="spending_target" value="2000" required />
+          </div>
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
       </div>
-      <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" name="email" placeholder="you@example.com" required>
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Create a strong password" required>
-      </div>
-      <div class="form-group">
-        <label>Default Monthly Spending Target ($)</label>
-        <input type="number" name="spending_target" value="2000" required>
-      </div>
-      <button type="submit" class="btn-primary">Create Account</button>
-    </form>
+    </main>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>

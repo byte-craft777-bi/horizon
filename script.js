@@ -1,6 +1,12 @@
-   function switchTab(tab) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      event.target.classList.add('active');
-      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
-      document.getElementById('signup-form').classList.toggle('hidden', tab !== 'signup');
-    }
+function switchTab(tab, clickedButton) {
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach((t) => {
+    const isSelected = clickedButton
+      ? t === clickedButton
+      : t.dataset.tab === tab;
+    t.classList.toggle('active', isSelected);
+  });
+
+  document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('signup-form').classList.toggle('hidden', tab !== 'signup');
+}
