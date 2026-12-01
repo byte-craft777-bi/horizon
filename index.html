@@ -3,86 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Horizon-vault — Sign In</title>
+  <title>HorizonVault — All Your Money. One Smart Vault.</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="landing-shell">
-    <!-- LEFT / HERO SHOWCASE PANEL -->
-    <section class="hero-panel" aria-label="HorizonVault overview">
-      <div class="hero-top">
-        <span class="hero-badge">HORIZONVAULT</span>
-        <span class="hero-status">SMART WALLET &amp; SPENDING</span>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Horizon<span>Vault</span></a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#security">Security</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html?mode=login" class="btn-ghost">Log In</a>
+        <a href="auth.html?mode=signup" class="btn-solid-sm">Sign In / Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="hero-section">
+    <div class="container hero-single">
+      <div class="eyebrow">NEXT-GENERATION PERSONAL FINANCE</div>
+      <h1>All your money in one place.<br />Save easily. Spend smarter.</h1>
+      <p class="hero-subtitle">
+        Automate savings rules, track monthly spending targets in real time, and
+        manage your balances from a single, distraction-free monochrome vault.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="auth.html?mode=signup" class="btn-light">Sign Up &amp; Log In</a>
+        <a href="auth.html?mode=login" class="btn-outline-light">Go to Sign In Page</a>
       </div>
 
-      <div class="hero-visual">
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <strong>256-bit</strong>
+          <span>Bank-grade encryption</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-item">
+          <strong>Real-time</strong>
+          <span>Target &amp; budget tracking</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-item">
+          <strong>$0</strong>
+          <span>Hidden account fees</span>
+        </div>
+      </div>
+
+      <div class="mascot-stage">
         <img
-          src="horizon image1.webp"
+          src="character.png"
           alt="HorizonVault 3D character mascot with headphones"
           class="character-img"
         />
+        <div class="mascot-caption">
+          <span class="mascot-label">HORIZON ASSISTANT</span>
+          <p>Built to keep your daily spending inside your monthly target.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="section-light">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-tag">CAPABILITIES</span>
+        <h2>Designed for clarity, speed, and discipline.</h2>
+        <p>Every tool is structured to reduce financial guesswork and keep your goals visible.</p>
       </div>
 
-      <div class="hero-copy">
-        <h1>Save easily.<br />Spend smarter.</h1>
-        <p>
-          Keep track of balances, set monthly targets, and stay in control of
-          every transaction in a clean monochrome workspace.
-        </p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-num">01</span>
+          <h3>Unified Balance View</h3>
+          <p>See your available funds, locked savings, and active targets in one clean interface without clutter.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <h3>Monthly Spending Targets</h3>
+          <p>Set a clear monthly limit on sign-up and adjust it anytime as your income and priorities evolve.</p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <h3>Effortless Saving Habits</h3>
+          <p>Separate everyday spending from long-term reserves so your savings stay intentional and protected.</p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- RIGHT / AUTH CARD -->
-    <main class="auth-panel">
-      <div class="auth-card">
-        <div class="brand">Horizon<span>Vault</span></div>
-        <div class="tagline">All your money in one place. Save easily. Spend smarter.</div>
+  <!-- HOW IT WORKS SECTION -->
+  <section id="how-it-works" class="section-dark">
+    <div class="container">
+      <div class="section-heading dark-heading">
+        <span class="section-tag dark-tag">WORKFLOW</span>
+        <h2>Start in three straightforward steps.</h2>
+        <p>From account creation to daily tracking in under a minute.</p>
+      </div>
 
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="login" onclick="switchTab('login', this)">
-            Log In
-          </button>
-          <button type="button" class="tab" data-tab="signup" onclick="switchTab('signup', this)">
-            Sign Up
-          </button>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-badge">STEP 01</span>
+          <h3>Create your profile</h3>
+          <p>Sign up with your name, email, and default monthly spending target.</p>
         </div>
 
-        <!-- LOGIN FORM -->
-        <form id="login-form" action="/login" method="POST">
-          <div class="form-group">
-            <label for="login-email">Email Address</label>
-            <input id="login-email" type="email" name="email" placeholder="you@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="login-password">Password</label>
-            <input id="login-password" type="password" name="password" placeholder="••••••••" required />
-          </div>
-          <button type="submit" class="btn-primary">Log In to Horizon</button>
-        </form>
+        <div class="step-card">
+          <span class="step-badge">STEP 02</span>
+          <h3>Fund &amp; organize</h3>
+          <p>Bring your money into HorizonVault and keep your spending plan structured.</p>
+        </div>
 
-        <!-- SIGN UP FORM -->
-        <form id="signup-form" class="hidden" action="/signup" method="POST">
-          <div class="form-group">
-            <label for="signup-name">Full Name</label>
-            <input id="signup-name" type="text" name="name" placeholder="e.g., Chinedu Okafor" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-email">Email Address</label>
-            <input id="signup-email" type="email" name="email" placeholder="you@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-password">Password</label>
-            <input id="signup-password" type="password" name="password" placeholder="Create a strong password" required />
-          </div>
-          <div class="form-group">
-            <label for="signup-target">Default Monthly Spending Target ($)</label>
-            <input id="signup-target" type="number" name="spending_target" value="2000" required />
-          </div>
-          <button type="submit" class="btn-primary">Create Account</button>
-        </form>
+        <div class="step-card">
+          <span class="step-badge">STEP 03</span>
+          <h3>Spend with confidence</h3>
+          <p>Monitor your progress continuously and build consistent savings momentum.</p>
+        </div>
       </div>
-    </main>
-  </div>
+
+      <div class="bottom-cta">
+        <a href="auth.html?mode=signup" class="btn-light">Continue to Log In &amp; Sign Up</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY & FOOTER -->
+  <footer id="security" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand">Horizon<span>Vault</span></div>
+        <p class="footer-copy">All your money in one place. Save easily. Spend smarter.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Security-first architecture</span>
+        <span>•</span>
+        <span>&copy; <span id="year">2026</span> HorizonVault</span>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

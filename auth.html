@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HorizonVault — Log In &amp; Sign Up</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Horizon<span>Vault</span></a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-ghost">Back to Landing</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand dark">Horizon<span>Vault</span></div>
+        <p class="tagline">All your money in one place. Save easily. Spend smarter.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button
+          type="button"
+          id="tab-login"
+          class="tab active"
+          data-tab="login"
+          onclick="switchTab('login', this)"
+        >
+          Log In
+        </button>
+        <button
+          type="button"
+          id="tab-signup"
+          class="tab"
+          data-tab="signup"
+          onclick="switchTab('signup', this)"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" action="/login" method="POST">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input
+            id="login-email"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a
+              href="#auth-notice"
+              class="inline-link"
+              onclick="showAuthNotice('Password reset instructions will be sent to your registered email.')"
+            >
+              Forgot password?
+            </a>
+          </div>
+          <input
+            id="login-password"
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Log In to Horizon</button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signup-form" class="hidden" action="/signup" method="POST">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input
+            id="signup-name"
+            type="text"
+            name="name"
+            placeholder="e.g., Chinedu Okafor"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input
+            id="signup-email"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input
+            id="signup-password"
+            type="password"
+            name="password"
+            placeholder="Create a strong password"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-target">Default Monthly Spending Target ($)</label>
+          <input
+            id="signup-target"
+            type="number"
+            name="spending_target"
+            value="2000"
+            min="1"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+
+      <div id="auth-notice" class="auth-notice hidden" role="status"></div>
+
+      <p class="auth-footnote">
+        Protected by strict access controls and encrypted sessions.
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
