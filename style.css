@@ -150,8 +150,15 @@ body {
   border-bottom: 1px solid var(--border-dark);
 }
 
-.hero-single {
-  max-width: 780px;
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-main {
+  max-width: 620px;
 }
 
 .eyebrow {
@@ -167,8 +174,8 @@ body {
   margin-bottom: 18px;
 }
 
-.hero-single h1 {
-  font-size: clamp(36px, 5vw, 56px);
+.hero-main h1 {
+  font-size: clamp(36px, 4.6vw, 54px);
   line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 700;
@@ -178,7 +185,7 @@ body {
 .hero-subtitle {
   font-size: 17px;
   color: #d4d4d8;
-  max-width: 620px;
+  max-width: 580px;
   margin-bottom: 28px;
 }
 
@@ -235,7 +242,6 @@ body {
   padding: 18px 0;
   border-top: 1px solid var(--border-dark);
   border-bottom: 1px solid var(--border-dark);
-  margin-bottom: 32px;
 }
 
 .metric-item strong {
@@ -256,41 +262,22 @@ body {
   background-color: var(--border-dark);
 }
 
-/* 3D CHARACTER STAGE */
-.mascot-stage {
+/* 3D CHARACTER VISUAL */
+.hero-visual {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 18px;
-  background: var(--bg-card-dark);
-  border: 1px solid var(--border-dark);
-  border-radius: 16px;
-  padding: 14px;
-  max-width: 520px;
 }
 
 .character-img {
-  width: 112px;
-  height: 112px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
   object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid #27272a;
+  border-radius: 16px;
+  border: 1px solid var(--border-dark);
   background-color: #000000;
-}
-
-.mascot-label {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-muted-dark);
-  margin-bottom: 4px;
-}
-
-.mascot-caption p {
-  font-size: 13px;
-  color: #e4e4e7;
-  line-height: 1.45;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
 /* LIGHT SECTION */
@@ -607,6 +594,20 @@ select:focus {
   display: none;
 }
 
+@media (max-width: 960px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-main {
+    max-width: 100%;
+  }
+
+  .character-img {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 900px) {
   .feature-grid,
   .steps-grid {
@@ -625,15 +626,5 @@ select:focus {
 
   .metric-divider {
     display: none;
-  }
-
-  .mascot-stage {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .character-img {
-    width: 100%;
-    height: 220px;
   }
 }
